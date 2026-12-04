@@ -2,7 +2,7 @@
 
 **A UR10 robot arm empties a bin of mixed objects into one bin per class. A wrist RGB-D camera and a custom-trained
 YOLO model find each part and its grasp point. A single suction cup on a rotary stage picks it, and every motion with
-a part on the cup stays within the acceleration the cup can hold. Parts too heavy for the cup are recognised and left
+a part on the cup stays within the configured acceleration limits. Parts too heavy for the cup are recognised and left
 alone.**
 Simulated end to end in a factory hall in **Gazebo Harmonic**, planned by **MoveIt 2**, driven by **ros2_control**
 over **ROS 2 Jazzy**.
@@ -28,11 +28,11 @@ The arm, the gripper and their numbers come from my own CAD model and gripper de
 ## Results
 
 Evaluated on the cell's own layout and 9 random ones (12 objects each), scored against Gazebo's ground truth,
-which the robot never reads:
+with camera-based grasp detection. The simulated payload sensor separately uses object masses from `worlds/cell.json` with 2% Gaussian noise.
 
 | | |
 |---|---|
-| **Sorting** | **120 of 120 objects** where they belong; 10 of 10 layouts fully correct |
+| **Sorting** | **110 objects sorted successfully and 10 overweight objects correctly rejected**; 10 of 10 layouts fully correct |
 | **Too heavy** | the 2.4 kg steel block was recognised from the camera alone and left in the bin in 10/10 layouts |
 | **Picks** | 110 of 110 pick attempts placed at the first try; class correct at the pick 100 % |
 | **Grasp point** | **0.8 mm** median error (p95 1.8 mm) from the close-up view |
@@ -44,10 +44,10 @@ which the robot never reads:
 <table>
   <tr>
     <td width="50%"><img src="docs/media/detection.jpg" alt="Wrist camera view with YOLO boxes and grasp points over the bin"><br><sub><b>Detection.</b> The wrist camera (top right) runs YOLO live: classes, the grasp point found in the depth image for every part, the next pick and the part too heavy to touch.</sub></td>
-    <td width="50%"><img src="docs/media/steel_flagged.jpg" alt="The steel block flagged as too heavy before the first pick"><br><sub><b>Weight check.</b> Before anything is touched, mass is estimated from class and size: the steel block (≈ 3 kg) is over the 0.89 kg limit and stays in the bin.</sub></td>
+    <td width="50%"><img src="docs/media/steel_flagged.jpg" alt="The steel block flagged as too heavy before the first pick"><br><sub><b>Weight check.</b> Before anything is touched, mass is estimated from class and size: the steel block (camera estimate ≈ 3 kg; configured mass 2.4 kg) is over the 0.89 kg limit and stays in the bin.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/media/carry.jpg" alt="Carrying an apple to the fruit bin with the vacuum sealed"><br><sub><b>Carry.</b> The vacuum is confirmed (56.3 kPa abs) and the payload weighed before the lift; the cup acceleration stays under both limits (bottom).</sub></td>
+    <td width="50%"><img src="docs/media/carry.jpg" alt="Carrying an apple to the fruit bin with the vacuum sealed"><br><sub><b>Carry.</b> The vacuum is confirmed (56.3 kPa abs) and the simulated payload reading checked during the test lift; the cup acceleration stays under both limits (bottom).</sub></td>
     <td width="50%"><img src="docs/media/sorted.jpg" alt="All parts sorted into their bins, the steel block left in the source bin"><br><sub><b>Done.</b> 11 parts sorted, long sides along the bins; the steel block is left in the source bin.</sub></td>
   </tr>
 </table>
@@ -76,7 +76,7 @@ which the robot never reads:
    `description/urdf.py` builds the URDF with ros2_control, the camera and a contact sensor on the cup.
 2. **Suction gripper.** `task/suction_node.py` models the design study's single Ø40 bellows cup: pump-down to 56.3 kPa
    abs in 0.4 s, a seal only if the contact sensor reports a part and its weight is under the **31.8 N** holding force,
-   a payload reading, and venting. In Gazebo the grip is a joint added at run time.
+   a simulated payload reading, and venting. The payload reading uses the configured object mass with 2% Gaussian noise. In Gazebo the grip is a joint added at run time.
 3. **Perception.** From a look pose that keeps the gripper out of the picture, **YOLO11n** (trained on 205 Gazebo
    images, **auto-labelled** from the simulator with a depth visibility test) finds every part. The depth image turns
    each box into a grasp point, surface normal and yaw (`perception/detector.py`). The run starts with a **scan** of
@@ -84,7 +84,7 @@ which the robot never reads:
    chosen part refines the grasp point to under a millimetre. The wrist camera view in the Gazebo window shows YOLO
    live, with the next pick and the parts too heavy marked.
 4. **Weight checks.** Mass ≈ class density × measured volume: anything over **0.89 kg** (the design limit with safety
-   factor 2.5) is never touched. After the seal, a 5 mm test lift weighs the part again.
+   factor 2.5) is never touched. After the seal, a 5 mm test lift checks the simulated payload sensor reading against the limit.
 5. **Motion.** MoveIt 2 plans with OMPL between bins and with Pilz straight lines onto and off the part, with the
    detected parts and the held part in the planning scene. The tool points straight down; the rotary stage lines the
    part's long side up with the bin. Each sequence (approach, carry, return) is planned first and runs as **one
@@ -118,7 +118,7 @@ The full step-by-step explanation is in **[docs/HOW_IT_WORKS.md](docs/HOW_IT_WOR
 
 ## Run it
 
-Tested on macOS (Apple Silicon). Everything (ROS 2 Jazzy, MoveIt 2, ros2_control, Gazebo Harmonic) comes from one
+**Supported environment — macOS on Apple Silicon (`osx-arm64`).** The supplied `pixi.toml` and lockfile target this platform. Linux and Windows setup would require adapting the environment and validating the simulation. Everything (ROS 2 Jazzy, MoveIt 2, ros2_control, Gazebo Harmonic) comes from one
 project-local [pixi](https://pixi.sh) environment built from [RoboStack](https://robostack.github.io). The first
 start downloads the people models from [Gazebo Fuel](https://app.gazebosim.org) (cached afterwards):
 
@@ -131,7 +131,7 @@ pixi install                                           # once: creates .pixi/ in
 
 The sorter prints every cycle and writes `out/sort_run.json` (final check against Gazebo, per-cycle log, times).
 `./run.sh python task/sorter.py --no-precheck` turns off the vision weight check to show the second one (the test
-lift weighs the steel block and puts it back down).
+lift checks the simulated payload reading for the steel block and puts it back down).
 
 | Command (with the cell running) | What it does |
 |---|---|
@@ -193,8 +193,9 @@ docs/           HOW_IT_WORKS.md (full explanation) and the images used here
 
 - The hall's guarding (hazard border, rails, laser scanner) and the walking workers are scenery: the simulation does
   not slow or stop the robot when a person comes close. A real cobot cell would use the scanner's zones for that.
-- Simulation only. The vacuum is a model with the design study's numbers, not fluid physics, and the grip is a rigid
-  joint, so a part does not slip or swing on the cup; the acceleration limits are what keep a real one on.
+- The suction model checks static weight against 31.8 N when attaching and then holds the part with a rigid joint.
+  Slip, swing and continuous dynamic grip loss are outside this model. Trajectories are limited to the configured
+  acceleration bounds. Real hardware holding performance requires physical validation.
 - Objects lie separately in one layer; overlapping piles (where one part has to be moved to reach another) are not
   handled.
 - A heavy part is left in the bin. A real cell would need a reject station or a second gripper for it.
