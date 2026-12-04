@@ -1,0 +1,593 @@
+{
+ "source": "Arm_rotary_vacuum_gripper_RGBD.step",
+ "solids": 118,
+ "frame": "ROS: x = CAD x, y = -CAD z, z = CAD y; zero pose = CAD pose (arm straight up, tool along +y)",
+ "ur10": {
+  "d1": 0.1273,
+  "a2": 0.612,
+  "a3": 0.5723,
+  "d4": 0.163941,
+  "d5": 0.1157,
+  "d6": 0.0922
+ },
+ "joints": [
+  {
+   "name": "shoulder_pan_joint",
+   "parent": "base_link",
+   "child": "shoulder_link",
+   "origin": [
+    0.0,
+    0.0,
+    0.1273
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "lower": -6.28319,
+   "upper": 6.28319,
+   "velocity": 2.094,
+   "effort": 330
+  },
+  {
+   "name": "shoulder_lift_joint",
+   "parent": "shoulder_link",
+   "child": "upper_arm_link",
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "lower": -6.28319,
+   "upper": 6.28319,
+   "velocity": 2.094,
+   "effort": 330
+  },
+  {
+   "name": "elbow_joint",
+   "parent": "upper_arm_link",
+   "child": "forearm_link",
+   "origin": [
+    0.0,
+    0.0,
+    0.612
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "lower": -3.14159,
+   "upper": 3.14159,
+   "velocity": 3.142,
+   "effort": 150
+  },
+  {
+   "name": "wrist_1_joint",
+   "parent": "forearm_link",
+   "child": "wrist_1_link",
+   "origin": [
+    0.0,
+    0.0,
+    0.5723
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "lower": -6.28319,
+   "upper": 6.28319,
+   "velocity": 3.142,
+   "effort": 56
+  },
+  {
+   "name": "wrist_2_joint",
+   "parent": "wrist_1_link",
+   "child": "wrist_2_link",
+   "origin": [
+    0.0,
+    0.163941,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "lower": -6.28319,
+   "upper": 6.28319,
+   "velocity": 3.142,
+   "effort": 56
+  },
+  {
+   "name": "wrist_3_joint",
+   "parent": "wrist_2_link",
+   "child": "wrist_3_link",
+   "origin": [
+    0.0,
+    0.0,
+    0.1157
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "lower": -0.17453,
+   "upper": 0.17453,
+   "velocity": 3.142,
+   "effort": 56
+  },
+  {
+   "name": "gripper_rotate_joint",
+   "parent": "wrist_3_link",
+   "child": "gripper_link",
+   "origin": [
+    0.0,
+    0.154149,
+    0.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "lower": -3.14159,
+   "upper": 3.14159,
+   "velocity": 3.141592653589793,
+   "effort": 0.5
+  }
+ ],
+ "tool0": [
+  0.0,
+  0.092149,
+  0.0
+ ],
+ "tcp": [
+  0.0,
+  0.22711,
+  0.0
+ ],
+ "camera": {
+  "parent": "wrist_2_link",
+  "xyz": [
+   0.0,
+   0.0561,
+   0.1832
+  ],
+  "note": "optical centre 67.5 mm from the tool axis, looking along the tool"
+ },
+ "links": {
+  "gripper_link": {
+   "mass": 0.9011,
+   "com": [
+    0.00095,
+    0.06618,
+    0.00057
+   ],
+   "inertia": [
+    [
+     0.0035496,
+     -1.31e-05,
+     1e-07
+    ],
+    [
+     -1.31e-05,
+     0.000334,
+     -7e-06
+    ],
+    [
+     1e-07,
+     -7e-06,
+     0.0035899
+    ]
+   ],
+   "visuals": [
+    {
+     "mesh": "gripper_link__black.stl",
+     "color": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "triangles": 1428
+    },
+    {
+     "mesh": "gripper_link__brass.stl",
+     "color": [
+      0.8,
+      0.66,
+      0.35
+     ],
+     "triangles": 1048
+    },
+    {
+     "mesh": "gripper_link__changer_blue.stl",
+     "color": [
+      0.25,
+      0.4,
+      0.8
+     ],
+     "triangles": 17578
+    },
+    {
+     "mesh": "gripper_link__changer_gold.stl",
+     "color": [
+      0.8,
+      0.62,
+      0.25
+     ],
+     "triangles": 8560
+    },
+    {
+     "mesh": "gripper_link__dark.stl",
+     "color": [
+      0.12,
+      0.13,
+      0.14
+     ],
+     "triangles": 3582
+    },
+    {
+     "mesh": "gripper_link__steel.stl",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "triangles": 47552
+    },
+    {
+     "mesh": "gripper_link__union_grey.stl",
+     "color": [
+      0.55,
+      0.58,
+      0.6
+     ],
+     "triangles": 2412
+    }
+   ],
+   "collision": "gripper_link__collision.stl"
+  },
+  "shoulder_link": {
+   "mass": 7.778,
+   "com": [
+    -0.0,
+    0.08809,
+    0.00079
+   ],
+   "inertia": [
+    [
+     0.075609,
+     4.4e-06,
+     6e-07
+    ],
+    [
+     4.4e-06,
+     0.0274213,
+     -0.0090285
+    ],
+    [
+     6e-07,
+     -0.0090285,
+     0.0718846
+    ]
+   ],
+   "visuals": [
+    {
+     "mesh": "shoulder_link__ur_blue.stl",
+     "color": [
+      0.42,
+      0.62,
+      0.78
+     ],
+     "triangles": 128910
+    },
+    {
+     "mesh": "shoulder_link__ur_grey.stl",
+     "color": [
+      0.72,
+      0.74,
+      0.76
+     ],
+     "triangles": 51338
+    }
+   ],
+   "collision": "shoulder_link__collision.stl"
+  },
+  "wrist_2_link": {
+   "mass": 1.96,
+   "com": [
+    0.00265,
+    0.01188,
+    0.11062
+   ],
+   "inertia": [
+    [
+     0.0032126,
+     -0.0001648,
+     -3.03e-05
+    ],
+    [
+     -0.0001648,
+     0.0028854,
+     -0.0003444
+    ],
+    [
+     -3.03e-05,
+     -0.0003444,
+     0.0031743
+    ]
+   ],
+   "visuals": [
+    {
+     "mesh": "wrist_2_link__dark.stl",
+     "color": [
+      0.12,
+      0.13,
+      0.14
+     ],
+     "triangles": 2720
+    },
+    {
+     "mesh": "wrist_2_link__union_grey.stl",
+     "color": [
+      0.55,
+      0.58,
+      0.6
+     ],
+     "triangles": 1248
+    },
+    {
+     "mesh": "wrist_2_link__ur_blue.stl",
+     "color": [
+      0.42,
+      0.62,
+      0.78
+     ],
+     "triangles": 49564
+    },
+    {
+     "mesh": "wrist_2_link__ur_grey.stl",
+     "color": [
+      0.72,
+      0.74,
+      0.76
+     ],
+     "triangles": 13486
+    }
+   ],
+   "collision": "wrist_2_link__collision.stl"
+  },
+  "upper_arm_link": {
+   "mass": 12.93,
+   "com": [
+    0.00014,
+    0.17353,
+    0.38183
+   ],
+   "inertia": [
+    [
+     0.390755,
+     1.98e-05,
+     -0.0003895
+    ],
+    [
+     1.98e-05,
+     0.3899241,
+     0.0076868
+    ],
+    [
+     -0.0003895,
+     0.0076868,
+     0.0213545
+    ]
+   ],
+   "visuals": [
+    {
+     "mesh": "upper_arm_link__ur_blue.stl",
+     "color": [
+      0.42,
+      0.62,
+      0.78
+     ],
+     "triangles": 59093
+    },
+    {
+     "mesh": "upper_arm_link__ur_grey.stl",
+     "color": [
+      0.72,
+      0.74,
+      0.76
+     ],
+     "triangles": 17419
+    }
+   ],
+   "collision": "upper_arm_link__collision.stl"
+  },
+  "forearm_link": {
+   "mass": 3.87,
+   "com": [
+    -0.0,
+    0.0514,
+    0.25837
+   ],
+   "inertia": [
+    [
+     0.1659349,
+     -4e-07,
+     1.7e-06
+    ],
+    [
+     -4e-07,
+     0.165633,
+     -7.56e-05
+    ],
+    [
+     1.7e-06,
+     -7.56e-05,
+     0.0050163
+    ]
+   ],
+   "visuals": [
+    {
+     "mesh": "forearm_link__ur_blue.stl",
+     "color": [
+      0.42,
+      0.62,
+      0.78
+     ],
+     "triangles": 108286
+    },
+    {
+     "mesh": "forearm_link__ur_grey.stl",
+     "color": [
+      0.72,
+      0.74,
+      0.76
+     ],
+     "triangles": 36741
+    }
+   ],
+   "collision": "forearm_link__collision.stl"
+  },
+  "wrist_3_link": {
+   "mass": 0.202,
+   "com": [
+    0.00036,
+    0.08941,
+    0.00014
+   ],
+   "inertia": [
+    [
+     0.0001671,
+     -1.1e-06,
+     -0.0
+    ],
+    [
+     -1.1e-06,
+     0.0001648,
+     -1.3e-06
+    ],
+    [
+     -0.0,
+     -1.3e-06,
+     0.0001767
+    ]
+   ],
+   "visuals": [
+    {
+     "mesh": "wrist_3_link__steel.stl",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "triangles": 4496
+    },
+    {
+     "mesh": "wrist_3_link__union_grey.stl",
+     "color": [
+      0.55,
+      0.58,
+      0.6
+     ],
+     "triangles": 2904
+    }
+   ],
+   "collision": "wrist_3_link__collision.stl"
+  },
+  "base_link": {
+   "mass": 4.0,
+   "com": [
+    1e-05,
+    -0.00047,
+    0.01844
+   ],
+   "inertia": [
+    [
+     0.0066236,
+     3e-07,
+     5e-07
+    ],
+    [
+     3e-07,
+     0.0064654,
+     1.5e-06
+    ],
+    [
+     5e-07,
+     1.5e-06,
+     0.0121137
+    ]
+   ],
+   "visuals": [
+    {
+     "mesh": "base_link__ur_grey.stl",
+     "color": [
+      0.72,
+      0.74,
+      0.76
+     ],
+     "triangles": 9228
+    }
+   ],
+   "collision": "base_link__collision.stl"
+  },
+  "wrist_1_link": {
+   "mass": 1.96,
+   "com": [
+    1e-05,
+    0.15629,
+    0.01036
+   ],
+   "inertia": [
+    [
+     0.003005,
+     1e-07,
+     6e-07
+    ],
+    [
+     1e-07,
+     0.0027786,
+     -0.0002443
+    ],
+    [
+     6e-07,
+     -0.0002443,
+     0.0023793
+    ]
+   ],
+   "visuals": [
+    {
+     "mesh": "wrist_1_link__ur_blue.stl",
+     "color": [
+      0.42,
+      0.62,
+      0.78
+     ],
+     "triangles": 49403
+    },
+    {
+     "mesh": "wrist_1_link__ur_grey.stl",
+     "color": [
+      0.72,
+      0.74,
+      0.76
+     ],
+     "triangles": 13402
+    }
+   ],
+   "collision": "wrist_1_link__collision.stl"
+  }
+ },
+ "tool_mass_kg": 1.3097,
+ "rotating_tool_mass_kg": 0.9011
+}

@@ -1,0 +1,43 @@
+# Python environments and caches
+.venv*/
+__pycache__/
+*.pyc
+
+# ROS 2: pixi environment and colcon build output
+.pixi/
+ws/build/
+ws/install/
+ws/log/
+
+# Source CAD (large; the exported meshes and data in cad/ are committed)
+*.step
+*.STEP
+*.stp
+
+# Generated: Gazebo models, run outputs, datasets, training runs, videos
+models/
+out/
+runs/
+*.mp4
+
+# Editor settings (local)
+.vscode/
+
+# Local planning notes and AI coding assistants (Claude Code, GitHub Copilot)
+PLANNING.md
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+.mcp.json
+AGENTS.md
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/chatmodes/
+.copilot/
+.vscode/mcp.json
+.specstory/
+
+# macOS
+.DS_Store
