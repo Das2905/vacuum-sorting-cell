@@ -1,0 +1,31 @@
+# ROS 2 Jazzy (RoboStack) + MoveIt 2 + ros2_control + Gazebo Harmonic for the UR10 vacuum-gripper sorting cell.
+# Everything (Gazebo included) comes from this one environment, so gz_ros2_control loads into the same Gazebo build.
+#   pixi install            (project-local: delete .pixi/ to remove it)
+#   pixi run <command>      or   ./run.sh <command>
+[workspace]
+name = "robotics-arm"
+channels = ["robostack-jazzy", "conda-forge"]
+platforms = ["osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+ros-jazzy-ros-base = "*"
+ros-jazzy-xacro = "*"
+ros-jazzy-robot-state-publisher = "*"
+ros-jazzy-joint-state-publisher = "*"
+ros-jazzy-moveit = "*"
+ros-jazzy-moveit-py = "*"
+ros-jazzy-ros2-control = "*"
+ros-jazzy-ros2-controllers = "*"
+ros-jazzy-gz-ros2-control = "*"
+ros-jazzy-ros-gz = "*"
+ros-jazzy-vision-msgs = "*"
+ros-jazzy-rviz2 = "*"
+colcon-common-extensions = "*"
+compilers = "*"
+cmake = "*"
+ninja = "*"
+numpy = "*"
+scipy = "*"
+py-opencv = "*"
+pillow = "*"
