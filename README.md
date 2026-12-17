@@ -2,9 +2,9 @@
 
 **Across ten simulated layouts, the UR10 sorted 110 objects and correctly left 10 overweight objects in the bin.** Median pick-and-place time was 16.6 seconds.
 
-I designed a rotary vacuum gripper and quick-change interface in SolidWorks. Changing the locating fit to Ø12 H7/g6 reduced the calculated worst-case tool-centre error from 776 to 311 µm. The gripper remains unbuilt.
+I designed a rotary vacuum gripper and quick-change interface in SolidWorks from July to October 2025. The design study rated the cup at 2.73 kg with a safety factor of 2. Changing the locating fit to Ø12 H7/g6 reduced the calculated worst-case tool-centre error from 776 to 311 µm. The gripper remains unbuilt.
 
-In Gazebo, a wrist RGB-D camera and YOLO11n identify the part and estimate its size. The controller checks the estimated mass against the cell’s 0.89 kg limit before picking. MoveIt 2 plans the motion and the controller limits acceleration while the cup carries a load.
+The sorting project continued through December 2026. In Gazebo, a wrist RGB-D camera and YOLO11n identify the part and estimate its size. The controller checks the estimated mass against the cell’s 0.89 kg operating limit (safety factor 2.5) before picking. MoveIt 2 plans the motion and the controller limits acceleration while the cup carries a load.
 
 [Results](#results) · [How it works](#how-it-works) · [Run it](#run-it) · [Mechanical design](https://das2905.github.io/projects/ur10-suction-gripper.html) · [Robotics](https://das2905.github.io/projects/ur10-sorting-cell.html) · [All projects](https://github.com/Das2905)
 
@@ -53,7 +53,7 @@ with camera-based grasp detection. The simulated payload sensor separately uses 
 </table>
 
 <p align="center">
-  <img src="docs/media/dashboard.png" width="100%" alt="Evaluation dashboard: accuracy, first-attempt picks, cycle time, phase times, grasp and placement error histograms, cup acceleration per pick against the holding limit, per-class results">
+  <img src="docs/media/dashboard.png" width="100%" alt="Evaluation dashboard: accuracy, cycle time, phase times, grasp and placement error histograms, cup acceleration per pick against the holding limit, per-class results">
 </p>
 
 ---
