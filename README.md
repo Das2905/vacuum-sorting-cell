@@ -1,12 +1,12 @@
-# Vacuum Sorting Cell: UR10 with a Rotary Suction Gripper
+# UR10 sorting cell · Vision-guided vacuum picking
 
-**A UR10 robot arm empties a bin of mixed objects into one bin per class. A wrist RGB-D camera and a custom-trained
-YOLO model find each part and its grasp point. A single suction cup on a rotary stage picks it, and every motion with
-a part on the cup stays within the configured acceleration limits. Parts too heavy for the cup are recognised and left
-alone.**
-Simulated end to end in a factory hall in **Gazebo Harmonic**, planned by **MoveIt 2**, driven by **ros2_control**
-over **ROS 2 Jazzy**.
-The arm, the gripper and their numbers come from my own CAD model and gripper design study.
+**Across ten simulated layouts, the UR10 sorted 110 objects and correctly left 10 overweight objects in the bin.** Median pick-and-place time was 16.6 seconds.
+
+I designed a rotary vacuum gripper and quick-change interface in SolidWorks. Changing the locating fit to Ø12 H7/g6 reduced the calculated worst-case tool-centre error from 776 to 311 µm. The gripper remains unbuilt.
+
+In Gazebo, a wrist RGB-D camera and YOLO11n identify the part and estimate its size. The controller checks the estimated mass against the cell’s 0.89 kg limit before picking. MoveIt 2 plans the motion and the controller limits acceleration while the cup carries a load.
+
+[Results](#results) · [How it works](#how-it-works) · [Run it](#run-it) · [Mechanical design](https://das2905.github.io/projects/ur10-suction-gripper.html) · [Robotics](https://das2905.github.io/projects/ur10-sorting-cell.html) · [All projects](https://github.com/Das2905)
 
 ![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros)
 ![MoveIt 2](https://img.shields.io/badge/MoveIt-2-1A73E8)
@@ -34,7 +34,7 @@ with camera-based grasp detection. The simulated payload sensor separately uses 
 |---|---|
 | **Sorting** | **110 objects sorted successfully and 10 overweight objects correctly rejected**; 10 of 10 layouts fully correct |
 | **Too heavy** | the 2.4 kg steel block was recognised from the camera alone and left in the bin in 10/10 layouts |
-| **Picks** | 110 of 110 pick attempts placed at the first try; class correct at the pick 100 % |
+| **Classification** | Correct class for all 110 picked objects |
 | **Grasp point** | **0.8 mm** median error (p95 1.8 mm) from the close-up view |
 | **Placement** | 2.2 mm median from the chosen slot; long side within 0.8° of the bin's axis |
 | **Holding limit** | with a part on the cup the controller commanded **≤ 0.98 m/s² sideways** (limit 1.0) and **≤ 0.76 m/s² vertical** (limit 2.0) |
